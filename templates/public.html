@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast pad">
+  {{ brand() }}
+  <nav class="main-nav" id="nav">
+    <a href="/#work">Work</a><a href="/#services">Services</a><a href="/#studio">Studio</a>
+  </nav>
+  <div class="head-actions"><button class="action gold" data-inquire>Start a project {{ icon('arrow-up-right') }}</button>
+  <button id="menu" aria-controls="nav" aria-label="Menu" aria-expanded="false">{{ icon('menu') }}</button></div>
+</header>
+<main id="main">{% block main %}{% endblock %}</main>
+<footer class="pad">
+  <div class="footer-top">
+    <div><span class="tag">Project inquiries</span><h2>What are you<br><em>working on?</em></h2></div>
+    <button class="action gold" data-inquire>Request a quote {{ icon('arrow-up-right') }}</button>
+  </div>
+  <div class="foot-line">{{ brand() }} <span>Fictional studio · Independent portfolio demo</span><a href="/admin">Studio desk {{ icon('lock-keyhole') }}</a></div>
+</footer>
+<dialog id="quote" aria-labelledby="quote-title">
+  <div class="form-head"><span class="tag">Fieldspan / Project inquiry</span><button class="circle close" aria-label="Close">{{ icon('x') }}</button></div>
+  <div id="form-body">
+    <h2 id="quote-title">Start a project<span>.</span></h2>
+    <p class="form-desc">This demo saves your brief locally. Please use fictional details.</p>
+    <form id="brief">
+      <div class="pair">
+        <label>Your name<input name="name" required minlength="2" maxlength="90" autocomplete="off" placeholder="Alex Taylor"></label>
+        <label>Email address<input name="email" type="email" required maxlength="190" autocomplete="off" placeholder="alex@example.com"></label>
+      </div>
+      <div class="pair">
+        <label>Company <small>Optional</small><input name="company" maxlength="120" autocomplete="off" placeholder="Practice or organization"></label>
+        <label>Project location <small>Optional</small><input name="location" maxlength="120" placeholder="City, state or region"></label>
+      </div>
+      <div class="pair">
+        <label>Service<select name="service" required><option value="">Choose a service</option>{% for name, info in services %}<option>{{ name }}</option>{% endfor %}</select></label>
+        <label>Construction budget (USD)<select name="budget">{% for value in budgets %}<option>{{ value }}</option>{% endfor %}</select></label>
+      </div>
+      <label>Project brief<textarea rows="4" name="details" minlength="15" maxlength="2500" required placeholder="Tell us about the site, the scope and your next deadline."></textarea></label>
+      <p id="issue" role="alert" hidden></p>
+      <div class="form-end"><small>15–2,500 characters</small><button class="action dark" type="submit">Submit inquiry {{ icon('arrow-right') }}</button></div>
+    </form>
+  </div>
+  <div id="thanks" hidden>
+    <span class="success">{{ icon('check') }}</span>
+    <h2>Brief received.</h2>
+    <p>Saved to the local studio desk under <b id="ref"></b>. No email was sent.</p>
+    <div class="form-end"><button class="action dark close">Done {{ icon('check') }}</button><a class="under" href="/admin">Open studio desk {{ icon('arrow-right') }}</a></div>
+  </div>
+</dialog>
+<script type="module" src="/static/public.js"></script>
+{% endblock %}

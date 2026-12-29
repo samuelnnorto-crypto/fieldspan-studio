@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="app" content="fieldspan">
+  <meta name="description" content="An independent structural engineering studio concept. Explore coastal homes, timber buildings and pedestrian bridges.">
+  <title>{% block title %}Fieldspan — Structural engineers{% endblock %}</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="preload" as="font" type="font/woff2" href="/static/fonts/manrope-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="/static/studio.css">
+  {% block head %}{% endblock %}
+</head>
+<body class="{% block style %}{% endblock %}">
+  <div id="toast" role="status" hidden></div>
+  {% macro brand() -%}
+  <a class="brand" href="/" aria-label="Fieldspan home"><svg width="45" height="30" viewBox="0 0 45 30" aria-hidden="true"><path fill="currentColor" d="M0 27 14 3h8L8 27Zm13 0L27 3h8L21 27Zm13 0 8-14 8 14Z"/></svg>Fieldspan</a>
+  {%- endmacro %}
+  {% block content %}{% endblock %}
+</body>
+</html>

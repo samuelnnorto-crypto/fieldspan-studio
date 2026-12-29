@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Studio desk — Fieldspan{% endblock %}
+{% block style %}admin{% endblock %}
+{% block head %}<link rel="stylesheet" href="/static/desk.css">{% endblock %}
+{% block content %}
+<header class="desk-head pad">{{ brand() }}<span class="desk-tag">Studio desk</span><a href="/" class="link" target="_blank">View site {{ icon('arrow-up-right') }}</a>
+{% if signed %}<button id="logout" title="Sign out" aria-label="Sign out">{{ icon('log-out') }}</button>{% endif %}</header>
+{% if not signed %}
+<main class="sign-in">
+  <div class="gate-photo"></div>
+  <div class="gate-content">
+    <span class="tag">{{ icon('lock-keyhole') }} Local access</span>
+    <h1>Studio desk</h1>
+    <p>Enter the access code shown in the Fieldspan server window.</p>
+    <form id="login"><label>Access code<input name="key" type="password" maxlength="200" autocomplete="current-password" required></label>
+    <button class="action dark">Open desk {{ icon('arrow-right') }}</button><div id="alert" role="alert"></div></form>
+  </div>
+</main>
+{% else %}
+<main id="desk" class="pad">
+  <div class="desktop">
+    <div><span class="tag"><b>Fieldspan</b> / Local workspace</span><h1>Project inquiries</h1></div>
+    <div class="desk-actions"><button id="feature" class="action">{{ icon('panels-top-left') }} Homepage</button>
+    <a href="/api/inquiries.xlsx" class="action dark">{{ icon('download') }} Export all</a></div>
+  </div>
+  <div class="dashboard">
+    <section class="leads">
+      <div class="tools">
+        <div class="query">{{ icon('search') }}<input type="search" id="search" aria-label="Search inquiries" placeholder="Name, company, ID or service"></div>
+        <select id="stage" aria-label="Filter by stage"><option value="">All stages</option>{% for s in stages %}<option>{{ s }}</option>{% endfor %}</select>
+      </div>
+      <div class="total"><span id="count"></span><label><input id="samples" type="checkbox" checked>Show demo data</label></div>
+      <div id="records"></div>
+    </section>
+    <section class="detail" id="detail">
+      <div id="empty"><div>{{ icon('inbox') }}</div><h3>No matching inquiries</h3><p>Change your filters or submit a project brief on the site.</p></div>
+      <div id="lead" hidden>
+        <div class="ref-row"><span class="tag" id="id"></span><span id="date"></span></div>
+        <h2 id="title"></h2>
+        <div id="email"></div>
+        <dl>
+          <div><dt>Service</dt><dd id="service"></dd></div><div><dt>Location</dt><dd id="location"></dd></div>
+          <div><dt>Project budget</dt><dd id="budget"></dd></div><div><dt>Source</dt><dd id="source"></dd></div>
+        </dl>
+        <h4>Project brief</h4><p id="summary"></p>
+        <form id="tracking">
+          <label>Private notes<textarea name="notes" rows="3" maxlength="4000" placeholder="Next step, scope or fee proposal…"></textarea></label>
+          <div class="save"><label>Stage<select name="stage">{% for s in stages %}<option>{{ s }}</option>{% endfor %}</select></label>
+          <button class="action dark">Save changes {{ icon('check') }}</button></div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="home">
+  <div class="form-head"><h3>Homepage project</h3><button class="circle" aria-label="Close">{{ icon('x') }}</button></div>
+  <p>Choose the first photograph visitors see.</p>
+  <form id="choose">{% for project in projects %}
+    <label><input type="radio" name="id" value="{{ project.id }}"><img alt="" src="/static/media/{{ project.id }}.webp"><span>{{ project.name }}</span></label>
+  {% endfor %}
+    <button class="action dark">Update homepage {{ icon('arrow-right') }}</button>
+  </form>
+</dialog>
+{% endif %}
+<script type="module" src="/static/desk.js"></script>
+{% endblock %}

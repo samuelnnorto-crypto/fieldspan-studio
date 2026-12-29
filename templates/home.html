@@ -1,0 +1,56 @@
+{% extends 'public.html' %}
+{% block head %}<link rel="preload" as="image" href="/static/media/{{ projects[0].id }}.webp">{% endblock %}
+{% block main %}
+<section class="hero pad" aria-label="Featured work">
+  <div class="hero-images">
+    {% for p in projects %}<img class="hero-img {{ 'current' if loop.first }}" src="/static/media/{{ p.id }}.webp" alt="{{ p.name }} — {{ p.material }} concept" {% if loop.first %} fetchpriority="high"{% else %}aria-hidden="true"{% endif %}>{% endfor %}
+  </div>
+  <div class="hero-copy">
+    <div class="tag"><i></i>Structural engineers</div>
+    <h1>Built around<br><em>the landscape.</em></h1>
+    <p>Structures for homes, public spaces and trails across the Pacific Northwest.</p>
+    <a class="under" href="#work">Explore our work {{ icon('arrow-down') }}</a>
+  </div>
+  <div class="hero-bottom">
+    <div class="slides"><button class="circle" id="prev" aria-label="Previous project">{{ icon('arrow-left') }}</button>
+      <button class="circle" id="next" aria-label="Next project">{{ icon('arrow-right') }}</button>
+      <span class="mono" id="slot">01</span><span class="track"><span></span></span><span class="mono">03</span>
+    </div>
+    <div class="hero-detail" aria-live="polite">
+    {% for p in projects %}
+      <a class="project-link" href="/work/{{ p.id }}" {% if not loop.first %}hidden{% endif %}><span>{{ p.name }} <small>{{ p.place }}</small></span>{{ icon('arrow-up-right') }}</a>
+    {% endfor %}
+    </div>
+  </div>
+</section>
+<section id="work" class="zone pad">
+  <div class="section-title"><div><span class="tag"><b>01</b> / Portfolio</span><h2>Selected work</h2></div>
+    <div class="filter" role="group" aria-label="Filter projects">{% for sector in ['All','Residential','Infrastructure','Civic'] %}
+      <button aria-pressed="{{ 'true' if loop.first else 'false' }}" data-filter="{{ sector }}">{{ sector }}</button>
+    {% endfor %}</div>
+  </div>
+  <div class="works">{% for p in projects %}
+    <a href="/work/{{ p.id }}" class="work-card" data-sector="{{ p.sector }}">
+      <div class="picture"><img src="/static/media/{{ p.id }}.webp" loading="lazy" alt="{{ p.name }} concept"></div>
+      <div class="work-row"><h3>{{ p.name }}</h3>{{ icon('arrow-up-right') }}</div><p>{{ p.sector }} <span>/</span> {{ p.place }}</p>
+    </a>
+  {% endfor %}</div>
+</section>
+<section class="split zone pad" id="services">
+  <div><span class="tag"><b>02</b> / Expertise</span><h2>What we do</h2></div>
+  <div>{% for name, description in services %}
+    <details {% if loop.first %}open{% endif %}><summary>{{ name }}<span></span></summary>
+      <p>{{ description }}</p><button class="under" data-inquire="{{ name }}">Discuss this service {{ icon('arrow-up-right') }}</button>
+    </details>
+  {% endfor %}</div>
+</section>
+<section class="split zone pad" id="studio">
+  <figure><img src="/static/media/reading-room.webp" loading="lazy" alt="Detail of timber frames in a library"></figure>
+  <div><span class="tag"><b>03</b> / The studio</span>
+    <h2>Start with<br><em>the site.</em></h2>
+    <p>We work with architects, builders and owners from the first site walk through construction. A steep bank, an existing wall or the reach of a crane can shape a project as much as the plan.</p>
+    <p>Our first conversation is about those constraints. We sketch the options together, then set out the engineering work, fees and decisions for the next stage.</p>
+    <button data-inquire class="under">Share a project brief {{ icon('arrow-up-right') }}</button>
+  </div>
+</section>
+{% endblock %}

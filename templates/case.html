@@ -1,0 +1,16 @@
+{% extends 'public.html' %}
+{% block title %}{{ project.name }} — Fieldspan{% endblock %}
+{% block main %}
+<section class="case-hero pad">
+  <img class="hero-img current" src="/static/media/{{ project.id }}.webp" alt="{{ project.name }}">
+  <div class="case-copy"><a href="/#work" class="under">{{ icon('arrow-left') }} All projects</a>
+  <h1>{{ project.name }}</h1><div class="tag">{{ project.sector }} &nbsp; / &nbsp; {{ project.place }}</div></div>
+</section>
+<section class="case-body zone pad">
+  <div><span class="tag">Concept study / {{ project.year }}</span><h2>{{ project.line }}</h2>
+    <dl>{% for key, value in [('Material', project.material),('Scale',project.size),('Scope',project.focus)] %}<div><dt>{{ key }}</dt><dd>{{ value }}</dd></div>{% endfor %}</dl></div>
+  <div><h3>The brief</h3><p>{{ project.challenge }}</p><h3>The approach</h3><p>{{ project.response }}</p>
+    <button class="under" data-inquire="{{ project.service }}">Discuss a similar project {{ icon('arrow-up-right') }}</button></div>
+</section>
+<a class="next-project pad" href="/work/{{ next.id }}"><span class="tag">Next project</span><h3>{{ next.name }} {{ icon('arrow-right') }}</h3></a>
+{% endblock %}
