@@ -2,6 +2,8 @@
 
 A responsive engineering practice website with a private inquiry desk. Try the visitor journey, sign in as the studio and follow the same brief through to a spreadsheet. The practice, imagery, projects and sample inquiries are fictional.
 
+Fieldspan Studio 为工程设计公司提供响应式官网和内部询盘管理后台。你可以先以访客身份浏览案例、提交项目需求，再登录后台，用回执编号找到同一条询盘，更新跟进状态并导出 Excel。示例中的公司、项目和询盘均为虚构，建筑效果图由 AI 生成。
+
 [One-page overview (PDF)](docs/Fieldspan-Studio.pdf) · [English demo guide](docs/en.md) · [中文演示说明](docs/zh-CN.md) · [Inquiry form](docs/field-form.jpg) · [Mobile view](docs/field-mobile.jpg) · [Concept imagery](docs/IMAGERY.md)
 
 ![Fieldspan desktop homepage with a coastal house and the work browser](docs/field-hero.jpg)
