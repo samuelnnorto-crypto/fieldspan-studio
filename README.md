@@ -2,7 +2,7 @@
 
 A responsive engineering practice website with a private inquiry desk. Try the visitor journey, sign in as the studio and follow the same brief through to a spreadsheet. The practice, imagery, projects and sample inquiries are fictional.
 
-[中文演示说明](docs/zh-CN.md) · [Inquiry form](docs/field-form.jpg) · [Mobile view](docs/field-mobile.jpg) · [Concept imagery](docs/IMAGERY.md)
+[English demo guide](docs/en.md) · [中文演示说明](docs/zh-CN.md) · [Inquiry form](docs/field-form.jpg) · [Mobile view](docs/field-mobile.jpg) · [Concept imagery](docs/IMAGERY.md)
 
 ![Fieldspan desktop homepage with a coastal house and the work browser](docs/field-hero.jpg)
 
