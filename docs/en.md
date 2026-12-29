@@ -1,6 +1,6 @@
 # Fieldspan Studio · Demo guide
 
-[Back to the repository](../README.md) · [中文说明](zh-CN.md)
+[Back to the repository](../README.md) · [One-page overview (PDF)](Fieldspan-Studio.pdf) · [中文说明](zh-CN.md)
 
 A design practice needs a simple way to turn a portfolio visit into a usable project brief. Fieldspan connects the two sides of that exchange. A visitor can start from a similar project, while the studio can follow up without copying form submissions into a separate tracker.
 
